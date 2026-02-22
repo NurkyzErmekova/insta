@@ -78,7 +78,6 @@ class RegisterView(generics.CreateAPIView):
     permission_classes = [permissions.AllowAny]
 
 
-# ================= FOLLOW =================
 class FollowViewSet(viewsets.ModelViewSet):
     queryset = Follow.objects.all()
     serializer_class = FollowSerializer
@@ -96,7 +95,6 @@ class FollowViewSet(viewsets.ModelViewSet):
         serializer.save(follower=self.request.user)
 
 
-# ================= HASHTAG =================
 class HashtagViewSet(viewsets.ModelViewSet):
     queryset = Hashtag.objects.all()
     serializer_class = HashtagSerializer
@@ -108,7 +106,6 @@ class HashtagViewSet(viewsets.ModelViewSet):
     ordering = ['hashtag_name']
 
 
-# ================= POST =================
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
@@ -124,7 +121,7 @@ class PostViewSet(viewsets.ModelViewSet):
         serializer.save(author=self.request.user)
 
 
-# ================= COMMENT =================
+
 class CommentViewSet(viewsets.ModelViewSet):
     queryset = Comment.objects.all()
     serializer_class = CommentSerializer
@@ -140,7 +137,7 @@ class CommentViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
 
 
-# ================= POST LIKE =================
+
 class PostLikeViewSet(viewsets.ModelViewSet):
     queryset = PostLike.objects.all()
     serializer_class = PostLikeSerializer
@@ -150,7 +147,6 @@ class PostLikeViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
 
 
-# ================= POST CONTENT =================
 class PostContentViewSet(viewsets.ModelViewSet):
     queryset = PostContent.objects.all()
     serializer_class = PostContentSerializer
@@ -163,7 +159,7 @@ class PostContentViewSet(viewsets.ModelViewSet):
     ordering = ['id']
 
 
-# ================= COMMENT LIKE =================
+
 class CommentLikeViewSet(viewsets.ModelViewSet):
     queryset = CommentLike.objects.all()
     serializer_class = CommentLikeSerializer
@@ -173,7 +169,7 @@ class CommentLikeViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
 
 
-# ================= FAVORITE =================
+
 class FavoriteViewSet(viewsets.ModelViewSet):
     queryset = Favorite.objects.all()
     serializer_class = FavoriteSerializer
@@ -188,7 +184,7 @@ class FavoriteViewSet(viewsets.ModelViewSet):
         return Favorite.objects.filter(user=self.request.user)
 
 
-# ================= FAVORITE ITEM =================
+
 class FavoriteItemViewSet(viewsets.ModelViewSet):
     queryset = FavoriteItem.objects.all()
     serializer_class = FavoriteItemSerializer
